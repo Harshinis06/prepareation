@@ -1,0 +1,57 @@
+<form #empForm="ngForm" (ngSubmit)="submit(empForm)">
+    <div>
+        <label>Name</label>
+        <input name="empName" type="text" [(ngModel)]="empName" minlength="3" required #empNameControl="ngModel"
+            maxlength="7">
+        @if(( empNameControl.touched && empNameControl.errors?.['required']))
+        {
+        <span>Enter a name</span>
+        }
+        @if(empNameControl.touched && empNameControl.errors?.['minlength']){
+        <span>Min length shoudl 3</span>
+        }
+    </div>
+    <div>
+        <label>Email</label>
+        <input name="email" type="Email" required minlength="5" [(ngModel)]="empEmail" #email="ngModel">
+        @if( email.touched && email.errors?.['required']){
+        <span>enter a email</span>
+        }
+        @if(email.errors?.['minlength'] && email.touched){
+        <span>Min length shoudl 5</span>
+        }
+    </div>
+    <div>
+        <label>Phone</label>
+        <input name="phone" type="phone" required [(ngModel)]="empPhone" #phone="ngModel">
+        @if(phone.touched && phone.errors?.['required']){
+        <span>enter a phone</span>
+        }
+    </div>
+
+    <div>
+        <label>State</label>
+        <!-- <dropdown> -->
+        <select name="empStates" [(ngModel)]="empStates" #empStates="ngModel" required>
+            <option value="">Select</option>
+            <option value="TN">TN</option>
+            <option value="KA">KA</option>
+            <option value="KR">KR</option>
+        </select>
+        <!-- </dropdown> -->
+
+        @if(empStates.touched && empStates.errors?.['required']){
+        <span>Select any state</span>
+        }
+    </div>
+
+    <button type="submit" [disabled]="empForm.invalid">submit</button>
+</form>
+
+<div *ngIf="isFormValid">
+    <p>{{empName}}</p>
+    <p>{{empEmail}}</p>
+    <p>{{empPhone}}</p>
+    <p>{{empStates.value}}</p>
+</div>
+

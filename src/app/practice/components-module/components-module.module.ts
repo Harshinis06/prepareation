@@ -7,15 +7,22 @@ import { DirectivesComponent } from '../directives/directives.component';
 import { TemplateRenderingComponent } from '../template-rendering/template-rendering.component';
 import { ConstrolflowCustomdirectiveComponent } from '../constrolflow-customdirective/constrolflow-customdirective.component';
 import { PipesComponent } from '../pipes/pipes.component';
-
+import { FormsComponent } from '../forms/forms.component';
+import { ReactiveFormsComponent } from '../forms/reactive-forms/reactive-forms.component';
 
 
 @NgModule({
   imports: [
     CommonModule,
+    FormsModule,
     BindingsComponent,
-    PipesComponent,ValidatorsDirective,DirectivesComponent,
-    TemplateRenderingComponent,ConstrolflowCustomdirectiveComponent,FormsModule
+    PipesComponent,
+    ValidatorsDirective,
+    DirectivesComponent,
+    TemplateRenderingComponent,
+    ConstrolflowCustomdirectiveComponent,
+    FormsComponent,
+    ReactiveFormsComponent
   ],
   exports: [
     BindingsComponent,
@@ -23,7 +30,9 @@ import { PipesComponent } from '../pipes/pipes.component';
     DirectivesComponent,
     TemplateRenderingComponent,
     ConstrolflowCustomdirectiveComponent,
-    PipesComponent
+    PipesComponent,
+    FormsComponent,
+    ReactiveFormsComponent
   ]
 })
 export class ComponentsModuleModule { }

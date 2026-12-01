@@ -1,0 +1,100 @@
+<!-- <h3>ReactiveForms</h3>
+<input [formControl]="empName" type="text">
+@if(empName.errors?.['required'] && empName.touched){
+    <span>Name is required</span>
+}
+@if(empName.errors?.['minlength'] &&  empName.touched  ){
+    <span>Minimum 3 characters required</span>
+}
+
+<p>{{empName.value}}</p> -->
+
+<form [formGroup]="empForm" (ngSubmit)="submit()">
+    <div>
+        <label>Name</label>
+        <input formControlName="empName" type="text">
+        @if(empForm.controls.empName.errors?.['required'] && empForm.controls.empName.touched){
+        <span>Name is required</span>
+        }
+        @if(empForm.controls.empName.errors?.['noNumber'] && empForm.touched){
+            <span>number should not contain</span>
+        }
+        @if(empForm.controls.empName.errors?.['minlength'] && empForm.controls.empName.touched){
+        <span>Minimum 3 characters required</span>
+        }
+    </div>
+    <div>
+        <label>Email</label>
+        <input formControlName="email" type="email">
+        @if(empForm.controls.email.errors?.['required'] && empForm.controls.email.touched){
+        <span>email is required</span>
+        }
+    </div>
+    <div>
+        <label>Phone</label>
+        <input formControlName="phone" type="tel">
+        @if(empForm.controls.phone.errors?.['required'] && empForm.controls.phone.touched){
+        <span>phoneNumber is required</span>
+        }
+    </div>
+     <div>
+        <label>password</label>
+        <input formControlName="password" type="text">
+        @if(empForm.errors?.['passwordMismatch'] && empForm.controls.password.touched){
+        <span>password is passwordMismatch</span>
+        }
+    </div>
+     <div>
+        <label>confirmPassword</label>
+        <input formControlName="confirmPassword" type="text">
+        @if(empForm.errors?.['passwordMismatch'] && empForm.controls.confirmPassword.touched){
+        <span>confirmPassword is passwordMisMatch</span>
+        }
+    </div>
+
+    <!-- <div formArrayName="skills">
+        @for(skill of skills.controls ; track skill ; let i =$index ){
+        <input [formControlName]="i">
+        @if(skill.errors?.['required'] && skill.touched){
+        <span>skills are mandatory</span>
+        }
+        <button (click)="removeSkills(i)">Remove</button>
+        }
+        @if(skills.errors?.['required'] && skills.touched){
+        <span>skills are mandatory</span>
+        }
+        <button (click)="addskills()">AddSkills</button>
+       <button (click)="removeSkills()">Remove</button> 
+    </div> -->
+
+    <div formArrayName="skills">
+        @for(skill of skills.controls ; track skill ; let i = $index){
+        <input [formControlName]="i">
+        <button type="button" (click)="removeSkills(i)">Remove</button>
+        @if(skill.errors?.['required'] && skill.touched){
+        <span>skills are mandatory</span>
+        }
+        }
+        <button type="button" (click)="addSkills()">AddSkills</button>
+        @if(skills.errors?.['required'] && skills.touched){
+        <span>skills are mandatory</span>
+        }
+    </div>
+
+    <div formGroupName="address">
+        <label>address</label>
+        <div></div>
+        <label>City</label>
+        <input formControlName="city">
+        <div></div>
+        <label>state</label>
+        <input formControlName="state">
+        <div></div>
+        <label>pincode</label>
+        <input formControlName="pincode">
+
+       <button (click)="city()" type="button">address</button>
+    </div>
+
+    <button type="submit" [disabled]="empForm.invalid">Submit</button>
+</form>
