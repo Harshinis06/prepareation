@@ -7,11 +7,12 @@ import { TemplateRenderingComponent } from './template-rendering/template-render
 import { ConstrolflowCustomdirectiveComponent } from './constrolflow-customdirective/constrolflow-customdirective.component';
 import { PipesComponent } from './pipes/pipes.component';
 import { ComponentsModuleModule } from './components-module/components-module.module';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-practice',
   standalone: true,
-  imports: [ComponentsModuleModule],
+  imports: [ComponentsModuleModule,RouterOutlet],
   templateUrl: './practice.component.html',
   styleUrl: './practice.component.scss'
 })

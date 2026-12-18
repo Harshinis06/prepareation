@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { TasksComponent } from './tasks/tasks.component';
 import { NgIf } from '@angular/common';
 import { PracticeComponent } from './practice/practice.component';
@@ -7,7 +7,7 @@ import { PracticeComponent } from './practice/practice.component';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet,TasksComponent,NgIf,PracticeComponent,],
+  imports: [RouterOutlet,TasksComponent,NgIf,PracticeComponent,RouterLink],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

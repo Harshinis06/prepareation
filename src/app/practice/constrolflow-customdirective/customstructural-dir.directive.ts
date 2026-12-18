@@ -19,15 +19,15 @@ export class CustomstructuralDirDirective {
   //     // this.viewContainerRef.insert(ref)
   //     this.viewContainerRef.createEmbeddedView(this.templateRef)
   //     console.log(this.hasValue);
-      
+
   //     this.hasValue=true
   //     console.log(this.hasValue);
-      
+
   //   }
   //   else {
   //     console.log(condition);
   //     this.viewContainerRef.createEmbeddedView(this.ref);
-      
+
   //     //this.viewContainerRef.clear()
   //     this.hasValue=false
   //   }
@@ -35,20 +35,20 @@ export class CustomstructuralDirDirective {
 
   @Input() appCustomstructuralDir: boolean = false
 
-  @Input() appCustomstructuralDirElse!:TemplateRef<unknown>
+  @Input() appCustomstructuralDirElse!: TemplateRef<unknown>
 
   ngOnChanges() {
-      this.viewContainerRef.clear()
+    this.viewContainerRef.clear()
     if (this.appCustomstructuralDir) {
       console.log(this.appCustomstructuralDir);
 
       this.viewContainerRef.createEmbeddedView(this.templateRef)
     }
-    else{
+    else {
       console.log(this.appCustomstructuralDirElse);
-    
-     this.viewContainerRef.createEmbeddedView(this.appCustomstructuralDirElse)
-      
+
+      this.viewContainerRef.createEmbeddedView(this.appCustomstructuralDirElse)
+
     }
   }
 
