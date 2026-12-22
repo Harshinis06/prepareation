@@ -1,0 +1,42 @@
+<p>customers-routes works!</p>
+
+<h3>Route parameters</h3>
+<p>{{id}}</p>
+
+<h3>CRUD with ROute Parameter</h3>
+<!-- @for(data of customersData;track data.id){
+<ul>
+    <li>{{data.id}}</li>
+    <li>{{data.name}}</li>
+    <li>{{data.email}}</li>
+    <li>{{data.accountType}}</li>
+    <li>{{data.status}}</li>
+</ul>
+} -->
+
+<app-client-ag-grid [coldef]="coldefs" [rowData]="customersData"></app-client-ag-grid>
+
+<form [formGroup]="custForm" (ngSubmit)="submit()">
+    <div>
+        <label>CustID</label>
+        <input type="text" formControlName="custId">
+    </div>
+    <div>
+        <label>custName</label>
+        <input type="text" formControlName="custName">
+    </div>
+    <div>
+        <label>custEmail</label>
+        <input type="text" formControlName="custEmail">
+    </div>
+    <div>
+        <label>custaccountType</label>
+        <input type="text" formControlName="custaccountType">
+    </div>
+    <div>
+        <label>custStatus</label>
+        <input type="text" formControlName="custStatus">
+    </div>
+
+    <button type="submit">Submit</button>
+</form>

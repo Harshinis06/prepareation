@@ -1,0 +1,46 @@
+{
+  "customers": [
+    {
+    "id": "C101",
+    "name": "Arun Kumar",
+    "email": "arun@example.com",
+    "accountType": "Savings",
+    "status": "Active"
+  },
+  {
+    "id": "C102",
+    "name": "Priya Sharma",
+    "email": "priya@example.com",
+    "accountType": "Current",
+    "status": "Active"
+  },
+  {
+    "id": "C103",
+    "name": "Rahul",
+    "email": "rahul@example.com",
+    "accountType": "Business",
+    "status": "Inactive"
+  },
+  {
+    "id": "C104",
+    "name": "Sneha Kumar",
+    "email": "sneha@example.com",
+    "accountType": "Savings",
+    "status": "Active"
+  },
+  {
+    "id": "kjn,",
+    "name": "ojkln",
+    "email": "ojk",
+    "accountType": "uuikj",
+    "status": "yghj"
+  },
+  {
+    "id": "105",
+    "name": "peter",
+    "email": "thirupathytradersk001@gmail.com",
+    "accountType": "saving",
+    "status": "active"
+  }
+  ]
+}

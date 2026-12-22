@@ -7,6 +7,7 @@ import { PracticeComponent } from "./practice/practice.component";
 import { FormsComponent } from './practice/forms/forms.component';
 import { Component } from '@angular/core';
 import { ReactiveFormsComponent } from './practice/forms/reactive-forms/reactive-forms.component';
+import { CustomersRoutesComponent } from './practice/customers-routes/customers-routes.component';
 
 export const routes: Routes = [
     // { path: 'Home', component: PracticeComponent },
@@ -18,5 +19,6 @@ export const routes: Routes = [
         path: 'forms', component: FormsComponent, children: [
             { path: 'reactiveForm', component: ReactiveFormsComponent }
         ]
-    }
+    },
+    { path: 'customers/:id', component: CustomersRoutesComponent }
 ]
