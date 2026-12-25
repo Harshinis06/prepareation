@@ -20,5 +20,6 @@ export const routes: Routes = [
             { path: 'reactiveForm', component: ReactiveFormsComponent }
         ]
     },
+    { path: 'customers', component: CustomersRoutesComponent },
     { path: 'customers/:id', component: CustomersRoutesComponent }
 ]

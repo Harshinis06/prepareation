@@ -14,9 +14,16 @@
 </ul>
 } -->
 
+@if (getGiltersButtons){
+<button (click)="filterActive()">active</button>
+<button (click)="filterInactive()">inActive</button>
+<button (click)="allrecords()">ALL</button>
+}
+
 <app-client-ag-grid [coldef]="coldefs" [rowData]="customersData"></app-client-ag-grid>
 
-<form [formGroup]="custForm" (ngSubmit)="submit()">
+
+<form [formGroup]="custForm" (ngSubmit)="submit()" *ngIf="getGiltersButtons">
     <div>
         <label>CustID</label>
         <input type="text" formControlName="custId">

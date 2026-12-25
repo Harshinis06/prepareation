@@ -13,8 +13,17 @@ export class CustomerService {
  // API_URL_ID=`${this.API_URL}/${this.customerId}`
   constructor(private http: HttpClient) { }
 
-  getCustomers():Observable<Customers[]> {
-    return this.http.get<Customers[]>(this.API_URL)
+  // getCustomers(filter:string|null):Observable<Customers[]> {
+  //   let url =this.API_URL
+  //   if(filter){
+  //     url= `${url}?status=${filter}`
+  //   }
+  //   return this.http.get<Customers[]>(url)
+  // }
+  getCustomers(filter?:Record<string,string>):Observable<Customers[]> {
+    return this.http.get<Customers[]>(this.API_URL,{
+      params:filter
+    })
   }
 
   createCustomers(data:Customers):Observable<Customers>{

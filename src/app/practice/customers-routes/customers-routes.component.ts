@@ -1,11 +1,11 @@
 import { Component, Inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CustomerService } from '../../shared/services/customer.service';
 import { Customers } from '../../shared/models/customer.model';
-import { NgFor } from '@angular/common';
+import { NgFor, NgIf } from '@angular/common';
 import { ClientAgGridComponent } from '../../shared/components/client-ag-grid/client-ag-grid.component';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { filter, Observable } from 'rxjs';
 import { DeleteCellrendererComponent } from './delete-cellrenderer/delete-cellrenderer.component';
 import { EditCellrendererComponent } from './edit-cellrenderer/edit-cellrenderer.component';
 import { AnyGridOptions } from 'ag-grid-community/dist/types/src/propertyKeys';
@@ -13,8 +13,8 @@ import { AnyGridOptions } from 'ag-grid-community/dist/types/src/propertyKeys';
 @Component({
   selector: 'app-customers-routes',
   standalone: true,
-  imports: [NgFor, ClientAgGridComponent, ReactiveFormsModule
-  ],
+  imports: [NgFor, ClientAgGridComponent, ReactiveFormsModule,
+    NgIf],
   templateUrl: './customers-routes.component.html',
   styleUrl: './customers-routes.component.scss'
 })
@@ -22,14 +22,33 @@ import { AnyGridOptions } from 'ag-grid-community/dist/types/src/propertyKeys';
 export class CustomersRoutesComponent {
 
   constructor(private routes: ActivatedRoute, private customerService: CustomerService,
-    private fb: FormBuilder,
+    private fb: FormBuilder, private router: Router
   ) { }
   id: string | null = ''
   customersData!: Customers[];
   custerData!: Customers;
   editMode: boolean = false;
   ngOnInit() {
-    this.getCustomers()
+    //   this.getGiltersButtons()
+    this.routes.queryParamMap.subscribe(res => {
+      const params: Record<string, string> = {}
+      const status = res.get('status')
+      const accountType = res.get('accountType')
+      // if(status){
+      //   this.getCustomers({status})
+      // }
+      // this.getCustomers()
+      console.log(filter);
+      if (status) {
+        params['status'] = status
+      }
+      if (accountType) {
+        params['accountType'] = accountType
+      }
+
+      this.getCustomers(
+        Object.keys(params).length ? params : undefined)
+    })
   }
 
   coldefs = [
@@ -52,11 +71,11 @@ export class CustomersRoutesComponent {
     { field: 'name', headerName: 'Name' },
     { field: 'email', headerName: 'Email' },
     { field: 'accountType', headerName: 'AccountType' },
-    { field: 'status', headerName: 'Status' }
+    { field: 'status', headerName: 'Status', filter: false }
   ]
 
-  getCustomers() {
-    this.customerService.getCustomers().subscribe({
+  getCustomers(filter?: Record<string, string>) {
+    this.customerService.getCustomers(filter).subscribe({
       next: (response) => {
         console.log(response);
         this.customersData = response
@@ -163,9 +182,29 @@ export class CustomersRoutesComponent {
     // }
 
     this.updatedID = this.custForm.getRawValue().custId
-
-
   }
 
+  //#region query Parameters
 
+  get getGiltersButtons(): boolean {
+    return this.router.url.startsWith('/customers/102')
+  }
+
+  filterActive() {
+    console.log('Active button clicked');
+
+    this.router.navigate(['/customers/102'], {
+      queryParams: { status: 'Active', accountType: 'Savings' }
+    })
+  }
+
+  filterInactive() {
+    this.router.navigate(['/customers/102'], {
+      queryParams: { status: 'Inactive'},
+    })
+  }
+
+  allrecords() {
+    this.router.navigate(['/customers/102'])
+  }
 }
